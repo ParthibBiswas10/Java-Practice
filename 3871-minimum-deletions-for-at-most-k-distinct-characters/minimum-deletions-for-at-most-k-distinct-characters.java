@@ -1,21 +1,16 @@
 class Solution {
     public int minDeletion(String s, int k) {
-        HashMap<Character,Integer>map=new HashMap<>();
-        char[] arr=s.toCharArray();
-
-        for(char c:arr){
-            map.put(c,map.getOrDefault(c,0)+1);
+        Map<Character, Integer> map = new HashMap<>();
+        for (char c : s.toCharArray()) {
+            map.put(c, map.getOrDefault(c, 0) + 1);
         }
+        List<Integer> freq = new ArrayList<>(map.values());
+        Collections.sort(freq);
 
-        int d=map.size()-k;
-        ArrayList<Map.Entry<Character,Integer>> list=new ArrayList<>(map.entrySet());
-        list.sort(Map.Entry.comparingByValue());
-
-        if (d <= 0) return 0;
-
+   
         int deletions = 0;
-        for (int i = 0; i < d; i++) {
-            deletions += list.get(i).getValue();
+        for (int i = 0; i < freq.size() - k; i++) {
+            deletions += freq.get(i);
         }
         return deletions;
     }
