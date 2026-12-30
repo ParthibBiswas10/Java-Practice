@@ -1,0 +1,16 @@
+class Solution {
+    public String kthDistinct(String[] arr, int k) {
+        LinkedHashMap<String,Integer> map=new LinkedHashMap<>();
+        for(String s:arr){
+            map.put(s,map.getOrDefault(s,0)+1);
+
+        }
+        ArrayList<String> list=new ArrayList<>();
+
+        for(String key:map.keySet()){
+            if(map.get(key)==1) list.add(key);
+        }
+        if(list.size()<k) return "";
+        else return list.get(k-1);
+    }
+}
